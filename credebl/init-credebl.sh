@@ -1394,7 +1394,7 @@ server {
     server_name __VPSDOMAIN__;
     client_max_body_size 25m;
     location /.well-known/acme-challenge/ { root __WEBROOT__; default_type "text/plain"; }
-    location ~ ^/(api|api-json)$ {
+    location ~ ^/(api|api-json)(/|$) {
         proxy_pass http://127.0.0.1:5000; proxy_http_version 1.1;
         proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto http; proxy_buffering off; }
     location ~ ^/v1/ {
@@ -1504,7 +1504,7 @@ server {
     include /etc/letsencrypt/options-ssl-nginx.conf;
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
     client_max_body_size 25m;
-    location ~ ^/(api|api-json)$ {
+    location ~ ^/(api|api-json)(/|$) {
         proxy_pass http://127.0.0.1:5000; proxy_http_version 1.1;
         proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto https; proxy_buffering off; }
     location ~ ^/v1/ {
